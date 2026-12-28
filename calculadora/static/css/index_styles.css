@@ -17,16 +17,32 @@ body{
     width: 100%;
 }
 
-.output{ /*Campo de resultado de las operaciones*/
+.contenedor_output{ /*Campo de resultado de las operaciones*/
     border: 3px solid #000;
     border-radius: 8px;
+
     background-color: #1b1411c9;
+
     height: 3em;
     width: 18em;
 
     margin-top: 1em;
     margin-bottom: 1em;
 
+}
+
+.output{
+    display: block; /*Necesario para poder mostrar el número cambiando el tert-align*/
+    text-align: right;
+    
+    /*Se dimensiona a las mismas dimensiones que el contenedor padre*/
+    width: 100%;
+    height: 100%;
+    padding-top: .2em; /*Centrado del número dentro del contenedor*/
+
+
+    color: whitesmoke;
+    font-size: 1.8em;
 }
 
 .cuerpo_calculadora{ /*Contenedor padre*/
