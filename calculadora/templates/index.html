@@ -2,21 +2,41 @@
 <html lang="es">
     <head>
         <title>Calculadora con Python y Django</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static '../static/css/index_styles.css' %}" />
     </head>
     <body>
         <div class="cuerpo_calculadora">
             <div class="output"></div>
             <div class="inputs_calculadora">
-                <span class="inputs">0</span>
-                <span class="inputs">1</span>
-                <span class="inputs">2</span>
-                <span class="inputs">3</span>
-                <span class="inputs">4</span>
-                <span class="inputs">5</span>
-                <span class="inputs">6</span>
-                <span class="inputs">7</span>
-                <span class="inputs">8</span>
-                <span class="inputs">9</span>
+                <div class="primera_linea">
+                    <a class="input">7</a>
+                    <a class="input">8</a>
+                    <a class="input">9</a>
+                    <a class="input operacion">%</a>
+                </div>
+                <div class="segunda_linea">
+                    <a class="input">4</a>
+                    <a class="input">5</a>
+                    <a class="input">6</a>
+                    <a class="input operacion">x</a>
+                </div>
+                <div class="tercera_linea">
+                    <a class="input">1</a>
+                    <a class="input">2</a>
+                    <a class="input">3</a>
+                    <a class="input operacion">-</a>
+                </div>
+                <div class="cuerta_linea">
+                    <a class="input">0</a>
+                    <a class="input">,</a>
+                    <a class="input igual">=</a>
+                    <a class="input operacion">+</a>
+                </div>
+                <a class="input_limpiar">C</a>
+
+
+
             </div>
         </div>
     </body>
