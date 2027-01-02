@@ -34,19 +34,27 @@ const limpiarSessionStorage = () => {
 }
 
 
-/* Funciones para las operaciones matemáticas */
-const sumar = () => {
-    //Sumará el número guardado en sessionStorage + el número del output (que será el último seleccionado por el usuario) al hacer click en '='
-    const num_recuperado = JSON.parse(sessionStorage.getItem('num_guardado'));
+/*
+Funciones para las operaciones matemáticas
+A cada función se le pasa como parámetro el numRecuperado de sessionStorage al ser llamada tras clickar en '='
+*/
+
+const sumar = (numRecuperado) => {
 
     //Transformación de las cadenas a números
-    const numConvertido = Number.parseInt(num_recuperado);
+    const numConvertido = Number.parseInt(numRecuperado);
     const outputConvertido = Number.parseInt(output.textContent);
 
     const resultado = numConvertido + outputConvertido;
 
     //El resultado se convierta en cadena para poder guardarlo en sessionStorage
+    //Es necesario guardarlo en sessionStorage para poder recuperar en futuras operaciones
     sessionStorage.setItem('resultado', JSON.stringify(resultado))
+
+    //Se recupera de sessionStorage para mostrarlo en el output
+    let resultadoRecuperado = JSON.parse(sessionStorage.getItem('resultado'))
+    //Se muestra el resultado por pantalla
+    output.textContent = resultadoRecuperado;
 }
 
 
@@ -55,7 +63,7 @@ contenedorPrincipal.addEventListener("click", (e) =>{
     //Se guarda en la variable botón la etiqueta 'a' registrada
     const boton = e.target.closest("a");
     const textoBtn = boton.textContent;
-    let array_operadores = ['+', '-', 'x', '%']
+    let array_operadores = ['+', '-', 'x', '%', '=']
 
     //Al hacer click en el botón limpiar, se limpia el output y el contenido guardado en sessionStorage
     if (textoBtn == 'C') {
@@ -70,15 +78,34 @@ contenedorPrincipal.addEventListener("click", (e) =>{
     else if(textoBtn == '+'){
         //Se guarda en sessionStorage el valor de output
         sessionStorage.setItem('num_guardado', JSON.stringify(output.textContent))
-        sumar();
+        sessionStorage.setItem('operador', JSON.stringify(textoBtn))
         limpiarOutput();
     }
     else if(textoBtn == '='){
         //TODO: El resultado habría que reconvertirlo en número
-        output.textContent = sessionStorage.getItem('resultado');
+        const numRecuperado = JSON.parse(sessionStorage.getItem('num_guardado'))
+        const operadorRecuperado = JSON.parse(sessionStorage.getItem('operador'))
+        //Se realiza la operación pertinente en base al operador recuperado de sessionStorage
+
+        if(operadorRecuperado == '+'){
+            sumar(numRecuperado);
+        }
     }
     
 })
+
+
+
+/*PRUEBA: Se va a crear otro addeventlistener únicamente para el botón igual */
+/*const igual = document.querySelector(".igual");
+igual.addEventListener('click', (e) => {
+    const boton = e.target.closest("a");
+    const textoBtn = boton.textContent;
+
+
+    
+})*/
+
 
 
 /*
@@ -86,15 +113,14 @@ Los siguientes dos eventos recogen el momento en el que un botón está siendo p
 Al pulsarlo, se le añade la clase CSS 'active'; al levantar la pulsación, se le quita
 */
 contenedorPrincipal.addEventListener("mousedown", (e) =>{
-    //Se guarda en la variable botón la etiqueta 'a' registrada
+    //Se guarda en la variable 'botón' la etiqueta 'a' registrada
     const boton = e.target.closest("a");
-    console.log("Registrado mousedown ", boton, boton.classList)
     boton.classList.add("active");
 })
 
 contenedorPrincipal.addEventListener("mouseup", (e) =>{
-    //Se guarda en la variable botón la etiqueta 'a' registrada
+    //Se guarda en la variable 'botón' la etiqueta 'a' registrada
     const boton = e.target.closest("a");
-    console.log("Registrado mousedown ", boton, boton.classList)
     boton.classList.remove("active");
 })
+
