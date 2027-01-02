@@ -132,10 +132,9 @@ a:hover{
     cursor: pointer;
 }
 
-/*Se aplicará al hacer click en un botón*/
-/*TODO: Añadir el estilo correcto*/
+/*Se aplicará una ligera opacidad MIENTRAS se esté haciendo click en un botón*/
 .active {
-    color: blue; /*Fondo azul para probar*/
+    opacity: 70%;
 }
 
 .input{
