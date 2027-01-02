@@ -57,6 +57,54 @@ const sumar = (numRecuperado) => {
     output.textContent = resultadoRecuperado;
 }
 
+const restar = (numRecuperado) => {
+    //Transformación de las cadenas a números
+    const numConvertido = Number.parseInt(numRecuperado);
+    const outputConvertido = Number.parseInt(output.textContent);
+
+    const resultado = numConvertido - outputConvertido;
+
+    sessionStorage.setItem('resultado', JSON.stringify(resultado))
+
+    //Se recupera de sessionStorage para mostrarlo en el output
+    let resultadoRecuperado = JSON.parse(sessionStorage.getItem('resultado'))
+    //Se muestra el resultado por pantalla
+    output.textContent = resultadoRecuperado;
+    
+}
+
+const multiplicar = (numRecuperado) =>{
+    //Transformación de las cadenas a números
+    const numConvertido = Number.parseInt(numRecuperado);
+    const outputConvertido = Number.parseInt(output.textContent);
+
+    const resultado = numConvertido * outputConvertido;
+
+    sessionStorage.setItem('resultado', JSON.stringify(resultado))
+
+    //Se recupera de sessionStorage para mostrarlo en el output
+    let resultadoRecuperado = JSON.parse(sessionStorage.getItem('resultado'))
+    //Se muestra el resultado por pantalla
+    output.textContent = resultadoRecuperado;
+        
+}
+
+//TODO: Arreglar que los números decimales se muestren bien
+const dividir = (numRecuperado) => {
+    //Transformación de las cadenas a números
+    const numConvertido = Number.parseInt(numRecuperado);
+    const outputConvertido = Number.parseInt(output.textContent);
+
+    const resultado = numConvertido / outputConvertido;
+
+    sessionStorage.setItem('resultado', JSON.stringify(resultado))
+
+    //Se recupera de sessionStorage para mostrarlo en el output
+    let resultadoRecuperado = JSON.parse(sessionStorage.getItem('resultado'))
+    //Se muestra el resultado por pantalla
+    output.textContent = resultadoRecuperado;
+}
+
 
 //PRUEBA 2: Modificar el textContent del output y al hacer click sobre un enlace que no sea un número, se guardará en sessionStorage
 contenedorPrincipal.addEventListener("click", (e) =>{
@@ -81,6 +129,24 @@ contenedorPrincipal.addEventListener("click", (e) =>{
         sessionStorage.setItem('operador', JSON.stringify(textoBtn))
         limpiarOutput();
     }
+    else if(textoBtn == '-'){
+        //Se guarda en sessionStorage el valor de output
+        sessionStorage.setItem('num_guardado', JSON.stringify(output.textContent))
+        sessionStorage.setItem('operador', JSON.stringify(textoBtn))
+        limpiarOutput();
+    }
+    else if(textoBtn == 'x'){
+        //Se guarda en sessionStorage el valor de output
+        sessionStorage.setItem('num_guardado', JSON.stringify(output.textContent))
+        sessionStorage.setItem('operador', JSON.stringify(textoBtn))
+        limpiarOutput();
+    }
+    else if(textoBtn == '%'){
+        //Se guarda en sessionStorage el valor de output
+        sessionStorage.setItem('num_guardado', JSON.stringify(output.textContent))
+        sessionStorage.setItem('operador', JSON.stringify(textoBtn))
+        limpiarOutput();
+    }
     else if(textoBtn == '='){
         //TODO: El resultado habría que reconvertirlo en número
         const numRecuperado = JSON.parse(sessionStorage.getItem('num_guardado'))
@@ -89,6 +155,15 @@ contenedorPrincipal.addEventListener("click", (e) =>{
 
         if(operadorRecuperado == '+'){
             sumar(numRecuperado);
+        }
+        else if (operadorRecuperado == '-'){
+            restar(numRecuperado);
+        }
+        else if (operadorRecuperado == 'x'){
+            multiplicar(numRecuperado);
+        }
+        else if(operadorRecuperado == '%'){
+            dividir(numRecuperado);
         }
     }
     
